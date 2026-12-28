@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#20242c" />
+  <title>DemonStudio</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">D</span><span>DemonStudio</span></div>
+    <div class="project-name">Untitled Experience <span class="muted">▾</span></div>
+    <div class="top-actions">
+      <button id="saveBtn" title="Sauvegarder">Save</button>
+      <button id="openBtn" title="Ouvrir un projet">Open</button>
+      <button id="playBtn" class="play">▶ Play</button>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Outils">
+    <button class="tool active" data-tool="select">↖ Select</button>
+    <button class="tool" data-tool="move">✥ Move</button>
+    <button class="tool" data-tool="rotate">⟳ Rotate</button>
+    <button class="tool" data-tool="scale">□ Scale</button>
+    <span class="tool-separator"></span>
+    <button id="addPartBtn">＋ Part</button>
+    <button id="addSpawnBtn">◎ Spawn</button>
+    <button id="deleteBtn" class="danger">Delete</button>
+  </nav>
+
+  <main class="workspace">
+    <aside class="left-panel panel">
+      <div class="panel-heading">Explorer <span>⋯</span></div>
+      <div id="objectTree" class="tree"></div>
+    </aside>
+
+    <section class="viewport-wrap">
+      <div class="viewport-label"><span class="live-dot"></span> EDITOR <span class="muted">• Scene</span></div>
+      <div id="viewport" aria-label="Vue 3D"></div>
+      <div class="viewport-help">Drag: orbit · Scroll/pinch: zoom · Tap an object: select</div>
+      <div id="playOverlay" class="play-overlay hidden">
+        <div class="play-card">
+          <strong>Play Mode</strong>
+          <span>Mode test activé</span>
+          <small>Sur ordinateur : WASD pour bouger, Espace pour sauter.<br/>Sur mobile : utilise le joystick à l'écran.</small>
+          <div class="mobile-controls">
+            <button data-move="forward">▲</button>
+            <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+          </div>
+          <button id="stopPlayBtn" class="stop">■ Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-panel panel">
+      <div class="panel-heading">Properties <span>⋯</span></div>
+      <div id="properties" class="properties">
+        <p class="empty">Sélectionne un objet dans la scène ou l'Explorer.</p>
+      </div>
+    </aside>
+  </main>
+
+  <input id="fileInput" type="file" accept=".demonstudio,.json,application/json" hidden />
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
